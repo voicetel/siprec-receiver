@@ -8,8 +8,8 @@ call page. VoiceML API keys are per-account, so each account's
 key is stored here. Keys are write-only: they are never displayed
 after saving, and fetches use them only as the Basic-auth password.</p>
 
-<p>VoiceML base URL (from <code>CALLBROADCAST_BASE_URL</code>):
-{{if .CBBaseURL}}<code>{{.CBBaseURL}}</code>{{else}}<strong>not configured</strong> — fetches are disabled until it is set.{{end}}</p>
+<p>VoiceML base URL (from <code>VOICEML_BASE_URL</code>):
+{{if .VoiceMLBaseURL}}<code>{{.VoiceMLBaseURL}}</code>{{else}}<strong>not configured</strong> — fetches are disabled until it is set.{{end}}</p>
 
 <table>
   <thead>
