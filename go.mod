@@ -5,7 +5,7 @@ go 1.26.0
 toolchain go1.26.10
 
 require (
-	github.com/emiago/sipgo v1.7.4
+	github.com/emiago/sipgo v1.7.5
 	github.com/mattn/go-sqlite3 v1.14.53
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.317.0
