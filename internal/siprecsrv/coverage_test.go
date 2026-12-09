@@ -943,7 +943,10 @@ func TestCov_ServeTLS(t *testing.T) {
 	cancel()
 
 	select {
-	case <-served:
+	case err := <-served:
+		if err != nil && !errors.Is(err, net.ErrClosed) && !errors.Is(err, context.Canceled) {
+			t.Fatalf("ServeTLS after context cancel: %v", err)
+		}
 	case <-time.After(3 * time.Second):
 		t.Fatal("ServeTLS did not return after context cancel")
 	}
