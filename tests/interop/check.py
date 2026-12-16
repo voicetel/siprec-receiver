@@ -11,7 +11,7 @@ mod_siprec calls (see interop.sh) and verifies, from the SRS side:
   separate  two legs carrying different dominant tones (440 vs 1000 Hz)
   long      one leg of ~12 s: not cut off by the 6 s profile RTP timeout
 
-then VoiceML/callBroadcast-shaped callbacks against those recordings:
+then VoiceML-shaped callbacks against those recordings:
 a signed StatusCallback (X-Twilio-Signature with an API key stored
 through the admin UI), a GET callback with ?secret=, a <Dial> child leg
 linked by ParentCallSid with its Dial-leg AMD, and the refusals (wrong
@@ -111,7 +111,7 @@ def store_api_key(http_base, account, key):
 
 
 def status_callback(call_sid, account, status, seq, call_duration, **extra):
-    """The StatusCallback form VoiceML (callBroadcast) sends."""
+    """The StatusCallback form VoiceML sends."""
     fields = {
         "CallSid": call_sid, "AccountSid": account, "ApiVersion": "2010-04-01",
         "Direction": "inbound", "From": "+12165550100", "To": "+12165550101",
